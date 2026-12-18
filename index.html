@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,18 +13,44 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">charbel<b>.</b>dev</div>
-    <nav aria-label="Navigation principale">
+    <nav id="main-navigation" aria-label="Navigation principale">
       <a href="#projets">Projets</a>
       <a href="#competences">Compétences</a>
       <a href="#parcours">Parcours</a>
       <a href="#contact">Contact</a>
     </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le mode sombre" title="Activer le mode sombre">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
   <main>
     <div class="hero">
-      <h1>AGBOH Jean-Marie <span>Charbel</span></h1>
-      <p class="lead">Étudiant en <strong>génie logiciel</strong> à Lomé. Je conçois des applications web, de la page de connexion à la plateforme de recrutement, et je cherche un <strong>stage, une alternance ou une première mission</strong>.</p>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Portfolio · Lomé, Togo</p>
+          <h1>AGBOH Jean-Marie <span>Charbel</span></h1>
+          <p class="lead">Étudiant en <strong>génie logiciel</strong> à Lomé. Je conçois des applications web, de la page de connexion à la plateforme de recrutement, et je cherche un <strong>stage, une alternance ou une première mission</strong>.</p>
+          <div class="hero-actions">
+            <a href="#projets">Découvrir mes projets <span aria-hidden="true">↓</span></a>
+            <a class="alt" href="#contact">Me contacter <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Portrait de Jean-Marie Charbel AGBOH">
+          <div class="portrait-frame">
+            <img src="image/20261121_152030143_iOS.jpg" alt="Jean-Marie Charbel AGBOH" fetchpriority="high">
+          </div>
+          <span class="portrait-orbit orbit-one" aria-hidden="true"></span>
+          <span class="portrait-orbit orbit-two" aria-hidden="true"></span>
+          <div class="portrait-note"><span class="status-dot" aria-hidden="true"></span> Ouvert aux opportunités</div>
+          <span class="portrait-spark" aria-hidden="true">✳</span>
+        </div>
+      </div>
       <dl class="sheet">
         <dt>formation</dt><dd>Licence, Génie Logiciel</dd>
         <dt>école</dt><dd>Institut Polytechnique DEFITECH</dd>
@@ -193,6 +219,11 @@
           <div>
             <h3>NASA Space Apps Challenge, « Galactic Problem Solver »</h3>
             <p>Certificat reçu pour ma participation et mes efforts face aux défis de la Terre et de l'espace. Équipe Agro-cunasa, projet « Changement de cap » : j'ai développé la solution, entouré de quatre coéquipiers d'autres filières.</p>
+            <p class="certificate-unavailable" id="certificate-unavailable" role="status" hidden>Certificat indisponible pour le moment.</p>
+            <a class="certificate" href="image/certificate_jmcagboh07_2026__n_a_s_a__space__apps__challenge.png" aria-haspopup="dialog" aria-controls="certificate-dialog">
+              <img src="image/certificate_jmcagboh07_2026__n_a_s_a__space__apps__challenge.png" alt="Certificat NASA Space Apps Challenge 2026 décerné à AGBOH Jean-Marie Charbel" loading="lazy">
+              <span>Voir le certificat <span aria-hidden="true">↗</span></span>
+            </a>
           </div>
         </div>
       </div>
@@ -208,6 +239,13 @@
     </section>
   </main>
 
+  <dialog class="certificate-dialog" id="certificate-dialog" aria-label="Certificat NASA Space Apps Challenge">
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Fermer le certificat">×</button>
+    </form>
+    <img src="image/certificate_jmcagboh07_2026__n_a_s_a__space__apps__challenge.png" alt="Certificat NASA Space Apps Challenge 2026 décerné à AGBOH Jean-Marie Charbel">
+  </dialog>
+
   <footer>
     <span>AGBOH Jean-Marie Charbel</span>
     <span>Lomé, Togo</span>
@@ -222,6 +260,26 @@ var CONTACT = {
   linkedin: "https://www.linkedin.com/in/jean-marie-charbel-agboh-0b1650397",
   telephone: ""   // ex. "+228 90 00 00 00"
 };
+(function () {
+  var button = document.querySelector(".theme-toggle");
+  if (!button) return;
+
+  var icon = button.querySelector(".theme-icon");
+
+  function setTheme(theme) {
+    var isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    button.setAttribute("aria-pressed", String(isDark));
+    button.setAttribute("aria-label", isDark ? "Activer le mode clair" : "Activer le mode sombre");
+    button.title = isDark ? "Activer le mode clair" : "Activer le mode sombre";
+    icon.textContent = isDark ? "☀" : "☾";
+  }
+
+  button.addEventListener("click", function () {
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+})();
+
 (function () {
   var ul = document.getElementById("links");
   var where = document.getElementById("where");
@@ -240,6 +298,108 @@ var CONTACT = {
   if (CONTACT.linkedin) { var l = document.createElement("a"); l.href = CONTACT.linkedin; l.className = "alt"; l.textContent = "LinkedIn"; l.rel = "noopener"; add(l); }
   if (CONTACT.telephone) { where.textContent += " · " + CONTACT.telephone; }
   if (!ul.children.length) { ul.hidden = true; }
+})();
+
+(function () {
+  var header = document.querySelector(".top");
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("main-navigation");
+  if (!header || !toggle || !nav) return;
+
+  document.body.classList.add("menu-ready");
+
+  function setMenuOpen(open) {
+    header.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  nav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", function (event) {
+    if (header.classList.contains("menu-open") && !header.contains(event.target)) setMenuOpen(false);
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 620) setMenuOpen(false);
+  });
+})();
+
+(function () {
+  var link = document.querySelector(".certificate");
+  var dialog = document.getElementById("certificate-dialog");
+  var status = document.getElementById("certificate-unavailable");
+  if (!link || !dialog || !status) return;
+
+  var preview = link.querySelector("img");
+  function setCertificateAvailable(available) {
+    link.hidden = !available;
+    status.hidden = available;
+  }
+  preview.addEventListener("load", function () { setCertificateAvailable(true); });
+  preview.addEventListener("error", function () { setCertificateAvailable(false); });
+  if (preview.naturalWidth > 0) setCertificateAvailable(true);
+  else if (preview.complete) setCertificateAvailable(false);
+
+  if (typeof dialog.showModal !== "function") return;
+
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    dialog.showModal();
+  });
+  dialog.addEventListener("cancel", function (event) {
+    event.preventDefault();
+    dialog.close();
+  });
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && dialog.open) {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+})();
+
+(function () {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var items = document.querySelectorAll("#projets .project, #competences .skills > div, #parcours .step, #contact > p, #contact .links");
+  var observer = new IntersectionObserver(function (entries, currentObserver) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+
+  items.forEach(function (item, index) {
+    item.classList.add("reveal");
+    item.style.setProperty("--reveal-delay", Math.min(index % 5, 4) * 70 + "ms");
+    observer.observe(item);
+  });
+
+  function revealPassedItems() {
+    items.forEach(function (item) {
+      if (item.getBoundingClientRect().top < window.innerHeight) {
+        item.classList.add("is-visible");
+        observer.unobserve(item);
+      }
+    });
+  }
+  window.addEventListener("scroll", revealPassedItems, { passive: true });
+  revealPassedItems();
 })();
 </script>
 
