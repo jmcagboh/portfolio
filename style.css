@@ -109,7 +109,17 @@ header.top > nav a:hover { color: var(--accent); border-bottom-color: var(--warm
 .portrait-orbit { position: absolute; border: 1px solid color-mix(in srgb, var(--warm) 60%, transparent); border-radius: 50%; pointer-events: none; }
 .orbit-one { inset: 3px; transform: rotate(-20deg) scaleX(.9); }
 .orbit-two { inset: -5px 5px 8px -2px; border-style: dashed; opacity: .6; transform: rotate(28deg) scaleX(.8); animation: orbit-spin 24s linear infinite; }
-.portrait-spark { position: absolute; right: 0; top: 5px; z-index: 2; color: var(--warm); font-size: 30px; text-shadow: 0 0 20px color-mix(in srgb, var(--warm) 65%, transparent); animation: spark-turn 12s linear infinite; }
+.portrait-spark {
+  position: absolute; right: 3px; top: 9px; z-index: 2; width: 26px; height: 26px;
+  background: var(--warm);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--warm) 70%, transparent));
+  animation: spark-turn 12s linear infinite;
+}
+.portrait-spark::after {
+  content: ""; position: absolute; width: 5px; height: 5px; right: -9px; bottom: -5px;
+  border-radius: 50%; background: var(--accent);
+}
 .portrait-note {
   position: absolute; z-index: 2; left: -18px; bottom: 30px; display: flex; align-items: center; gap: 9px;
   padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface);
